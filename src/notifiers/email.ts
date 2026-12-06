@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer';
 
-import { NotifierService } from './notifier-service.ts';
 import logger from '../common/logger.ts';
+import { NotifierService } from './notifier-service.ts';
 
 import type { Transporter } from 'nodemailer';
 import type z from 'zod';

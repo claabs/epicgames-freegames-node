@@ -1,6 +1,6 @@
 import axios from '../axios-base.ts';
-import { NotifierService } from './notifier-service.ts';
 import logger from '../common/logger.ts';
+import { NotifierService } from './notifier-service.ts';
 
 import type z from 'zod';
 

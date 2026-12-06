@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-condition */
-import PuppetBase from './base.ts';
 import { config } from '../common/config/index.ts';
 import {
   FREE_GAMES_PROMOTIONS_ENDPOINT,
   GRAPHQL_ENDPOINT,
   STORE_CONTENT,
 } from '../common/constants.ts';
+import PuppetBase from './base.ts';
 
 import type {
   CatalogOffer,
