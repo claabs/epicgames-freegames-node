@@ -50,7 +50,7 @@ export class GotifyNotifier extends NotifierService {
       });
     } catch (error) {
       L.error(error);
-      L.error(this.config, `Failed to send message`);
+      L.error({ apiUrl: this.config.apiUrl }, `Failed to send message`);
       throw error;
     }
   }

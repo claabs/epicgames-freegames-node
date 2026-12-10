@@ -44,7 +44,7 @@ url: ${url}`,
       });
     } catch (error) {
       L.error(error);
-      L.error({ urls: this.config.urls }, `Failed to send message`);
+      L.error({ apiUrl: this.config.apiUrl }, `Failed to send message`);
       throw error;
     }
   }

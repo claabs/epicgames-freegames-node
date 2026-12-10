@@ -51,7 +51,10 @@ export class EmailNotifier extends NotifierService {
         'Email sent.',
       );
     } catch (error) {
-      L.error({ emailConfig: this.config }, 'Error sending email. Please check your configuration');
+      L.error(
+        { smtpHost: this.config.smtpHost, smtpPort: this.config.smtpPort },
+        'Error sending email. Please check your configuration',
+      );
       throw error;
     }
   }

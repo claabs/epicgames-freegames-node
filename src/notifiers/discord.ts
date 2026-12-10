@@ -55,7 +55,7 @@ export class DiscordNotifier extends NotifierService {
       );
     } catch (error) {
       L.error(error);
-      L.error({ webhookUrl: this.config.webhookUrl }, `Failed to send message`);
+      L.error(`Failed to send message`);
       throw error;
     }
   }

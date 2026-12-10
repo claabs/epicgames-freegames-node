@@ -36,9 +36,16 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     fi \
     && rm -rf /var/lib/apt/lists/*
 
-# Install supercronic
+# Install supercronic (pinned version, verified by SHA-256)
+ARG SUPERCRONIC_VERSION=v0.2.52
 RUN SUPERCRONIC="supercronic-linux-$TARGETARCH" \
-    && wget -O "$SUPERCRONIC" "https://github.com/aptible/supercronic/releases/latest/download/$SUPERCRONIC" \
+    && case "$TARGETARCH" in \
+    amd64) SUPERCRONIC_SHA256=e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f ;; \
+    arm64) SUPERCRONIC_SHA256=24b5a952bd025cb4d49f900b9c68e3d7c525e155296b08457cb9bc6514be2a1d ;; \
+    *) echo "Unsupported TARGETARCH: $TARGETARCH" && exit 1 ;; \
+    esac \
+    && wget -O "$SUPERCRONIC" "https://github.com/aptible/supercronic/releases/download/$SUPERCRONIC_VERSION/$SUPERCRONIC" \
+    && echo "$SUPERCRONIC_SHA256  $SUPERCRONIC" | sha256sum -c - \
     && chmod +x "$SUPERCRONIC" \
     && mv "$SUPERCRONIC" /usr/local/bin/supercronic
 

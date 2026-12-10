@@ -44,7 +44,8 @@ export async function getAccountAuth(account: string): Promise<AuthTokenResponse
 }
 
 export async function writeDeviceAuths(deviceAuths: DeviceAuthsFile): Promise<void> {
-  await fsx.outputJSON(deviceAuthsFilename, deviceAuths, 'utf8');
+  // Contains refresh tokens: keep it readable by the owner only
+  await fsx.outputJSON(deviceAuthsFilename, deviceAuths, { encoding: 'utf8', mode: 0o600 });
 }
 
 export async function setAccountAuth(

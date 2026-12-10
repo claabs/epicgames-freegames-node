@@ -1,5 +1,6 @@
+import { randomBytes } from 'node:crypto';
+
 import { isAxiosError } from 'axios';
-import Hashids from 'hashids';
 import pTimeout from 'p-timeout';
 import urlJoin from 'url-join';
 
@@ -68,15 +69,13 @@ export interface DeviceLoginProps {
   user: string;
 }
 
-const hashAlphabet = 'abcdefghijklmnopqrstuvwxyz';
-const hashLength = 4;
-const hashids = new Hashids(Math.random().toString(), hashLength, hashAlphabet);
 const timeoutBufferMs = 30 * 1000;
 
 const getUniqueUrl = (): { reqId: string; url: string } => {
   const baseUrl = config.webPortalConfig?.baseUrl ?? 'http://localhost:3000';
-  const randInt = Math.floor(Math.random() * hashAlphabet.length ** hashLength);
-  const reqId = hashids.encode(randInt);
+  // 128 bits from a CSPRNG: the URL is the only thing guarding the login flow, and the
+  // portal may be publicly reachable (e.g. via localtunnel), so it must not be guessable
+  const reqId = randomBytes(16).toString('base64url');
   const url = urlJoin(baseUrl, `/${reqId}`);
   return { reqId, url };
 };
@@ -88,11 +87,13 @@ serverRoute.get('/:reqId', (req, res, next) => {
   if (reqId) {
     const reqHandler = pendingRedirects.get(reqId);
     if (reqHandler) {
+      // One-time use: a second visit must not restart the device authorization flow
+      pendingRedirects.delete(reqId);
       reqHandler(req, res, next);
       return;
     }
   }
-  logger.error({ reqId }, 'No pending redirect found');
+  logger.warn('No pending redirect found');
   res.status(404).send('Not Found');
 });
 
