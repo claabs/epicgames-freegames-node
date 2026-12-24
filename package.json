@@ -21,7 +21,7 @@
     "prepare": "husky || true"
   },
   "dependencies": {
-    "axios": "^1.20.0",
+    "axios": "^1.23.0",
     "cron-parser": "^5.10.2",
     "dotenv": "^18.0.9",
     "express": "^5.3.0",
